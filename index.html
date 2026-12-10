@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4c20d" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15140f" media="(prefers-color-scheme: dark)">
+<title>Najam grijaće centrale 20 kW</title>
+<meta name="claude:search" content="Stranica za dnevni najam mobilne električne grijaće centrale snage 20 kW po cijeni od 25 eura na dan, složena prvo za mobitel. Posjetitelj lista fotografije, čita tehničke podatke, u kalendaru bira slobodne dane, vidi ukupnu cijenu i kopira gotov upit. Žuta pozadina u boji uređaja, tablica podataka nalik natpisnoj pločici, mjesečni kalendar i donja traka s cijenom; oglas za najam opreme.">
+<meta name="description" content="Dnevni najam mobilne električne grijaće centrale snage 20 kW, 25 € na dan. Idealno za sušenje glazure i privremeno grijanje objekata. Kalendar slobodnih dana.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Najam mobilne električne grijaće centrale 20 kW, 25 € / dan">
+<meta property="og:description" content="Idealno za sušenje glazure i privremeno grijanje objekata. Trofazni priključak 400 V, 32 A. Pogledajte slobodne dane.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE   occasion: a plain, trustworthy daily-rental offer, read on a phone from a Facebook post
+   IDEA    the machine's own rating plate on its yellow cabinet, plus a site booking board
+   PICTURE swipeable photo strip first; the booking calendar with a live price bar in the thumb zone
+   COLOUR  machine-yellow ground, black ink, white plate and paper; booked days hatched; night: dark ground, yellow title
+   TYPE    Barlow Condensed 700 display + Barlow text, the DIN-like lettering of plates
+   LAYOUT  phone: photos, title, plate, calendar, request, fixed price bar; desktop: photos left, title, price and plate right */
+:root{color-scheme:light dark;--bg:light-dark(#f4c20d,#15140f);--ink:light-dark(#15130d,#f3eee2);--soft:light-dark(#4a4130,#b9b2a0);--plate:light-dark(#fffdf5,#1f1d17);--paper:light-dark(#fffdf5,#1b1a15);--cell:light-dark(#ffffff,#26241d);--rule:light-dark(#15130d,#4a463a);--line:light-dark(#ddd6c2,#3a372e);--title:light-dark(#15130d,#f4c20d);--strip:light-dark(#15130d,#f4c20d);--strip-ink:light-dark(#f4c20d,#15130d);--screw:light-dark(#a39b88,#5d584b);--hatch:light-dark(rgba(21,19,13,.16),rgba(243,238,226,.14));--mid:light-dark(#fbe7a3,#4d4113);--g:max(5vw,16px);--bar-h:76px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px;-webkit-text-size-adjust:100%}
+html,body{background:var(--bg)}
+body{margin:0;padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom,0px));color:var(--ink);font:17px/1.55 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+button:focus-visible,a:focus-visible,textarea:focus-visible,.track:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.nw{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* top: photos, title, plate */
+.wrap{display:grid;gap:20px;max-width:680px;margin:0 auto;padding:12px var(--g) 36px}
+.pics{margin-inline:calc(var(--g) * -1)}
+.viewer{position:relative}
+.track{display:flex;gap:10px;padding-inline:var(--g);scroll-padding-inline:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;outline:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(86%,440px);margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.open{position:relative;display:block;width:100%;aspect-ratio:4/5;padding:0;border:2px solid var(--rule);border-radius:12px;overflow:hidden;background:#2a2822;cursor:zoom-in}
+.open img{display:block;width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,253,245,.92);color:#15130d;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+.dots span{width:7px;height:7px;border-radius:4px;background:var(--ink);opacity:.3;transition:width .2s,opacity .2s}
+.dots span.on{width:20px;opacity:1}
+.nav,.thumbs{display:none}
+.nav,.x{position:absolute;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,253,245,.94);color:#15130d;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.nav{top:50%;margin-top:-22px}
+.prev{left:10px}
+.next{right:10px}
+.nav:active,.x:active,.btn:active,.mbtn:active,.cta:active,.d.free:active{transform:scale(.95)}
+h1{font:700 clamp(31px,8.4vw,52px)/1.04 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em;color:var(--title);margin:0 0 10px;text-wrap:balance}
+.lead{margin:0;font-size:17px;max-width:36em}
+.offer{display:none;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:22px}
+.price{display:flex;align-items:baseline;gap:6px;margin:0}
+.price b{font:700 54px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em;word-spacing:-.12em}
+.price span{font-size:18px;font-weight:500}
+.pill{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:6px 16px;border-radius:999px;background:var(--strip);color:var(--strip-ink);font:700 19px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
+.pill::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:2px solid var(--strip);border-radius:10px;background:var(--strip);color:var(--strip-ink);font:700 20px/1 "Barlow Condensed","Arial Narrow",sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.plate{position:relative;padding:18px 22px 8px;border:2px solid var(--rule);border-radius:10px;background-color:var(--plate);background-image:radial-gradient(circle,var(--screw) 0 3px,transparent 3.6px),radial-gradient(circle,var(--screw) 0 3px,transparent 3.6px),radial-gradient(circle,var(--screw) 0 3px,transparent 3.6px),radial-gradient(circle,var(--screw) 0 3px,transparent 3.6px);background-size:10px 10px;background-repeat:no-repeat;background-position:left 5px top 5px,right 5px top 5px,left 5px bottom 5px,right 5px bottom 5px}
+.plate h2{margin:0 0 4px;padding:7px 14px;border-radius:4px;background:var(--strip);color:var(--strip-ink);font:700 21px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.01em}
+.spec{container-type:inline-size}
+dl{margin:0}
+.row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:14px;align-items:baseline;padding:13px 2px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+dt{font:600 17px/1.3 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--soft)}
+dd{margin:0;font-weight:500;font-size:18px;line-height:1.35}
+.big dd{font:700 46px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em}
+dd ul{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+dd li{display:flex;align-items:baseline;gap:10px}
+dd li::before{content:"";flex:none;width:7px;height:7px;background:currentColor;transform:translateY(-2px)}
+.ok{display:flex;align-items:flex-start;gap:9px}
+.ok svg{flex:none;margin-top:1px}
+
+/* calendar */
+.cal{padding:32px var(--g) 40px;background:var(--paper);border-top:2px solid var(--rule)}
+.cwrap{max-width:680px;margin:0 auto}
+.cal h2{margin:0 0 8px;font:700 clamp(31px,8vw,46px)/1.03 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em;color:var(--title)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;list-style:none;font-size:15px;color:var(--soft)}
+.legend li{display:flex;align-items:center;gap:7px}
+.legend i{width:18px;height:18px;border:1px solid var(--line);border-radius:4px;background:var(--cell)}
+.legend .lb{background:repeating-linear-gradient(135deg,var(--hatch) 0 4px,transparent 4px 8px),var(--paper)}
+.legend .ls{background:#f4c20d;border-color:#15130d}
+.upd{margin:6px 0 0;font-size:15px;color:var(--soft)}
+.cgrid{display:grid;gap:22px;margin-top:20px}
+.months{display:grid;gap:28px}
+.mhead{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;margin-bottom:10px}
+.mhead h3{margin:0;text-align:center;font:700 23px/1.2 "Barlow Condensed","Arial Narrow",sans-serif}
+.mbtn{display:grid;place-items:center;width:44px;height:44px;padding:0;border:2px solid var(--rule);border-radius:10px;background:var(--cell);color:var(--ink);cursor:pointer}
+.mbtn:disabled{opacity:.3;cursor:default}
+.wk,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wk span{padding-bottom:4px;text-align:center;font:600 15px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--soft)}
+.d{display:grid;place-items:center;height:46px;padding:0;border:1px solid transparent;border-radius:8px;background:none;color:var(--ink);font:600 17px/1 Barlow,sans-serif;font-variant-numeric:tabular-nums}
+.free{border-color:var(--line);background:var(--cell);cursor:pointer}
+.busy{color:var(--soft);background:repeating-linear-gradient(135deg,var(--hatch) 0 5px,transparent 5px 10px);text-decoration:line-through;text-decoration-thickness:2px}
+.past{color:var(--soft);opacity:.45}
+.today{box-shadow:inset 0 0 0 2px var(--ink)}
+.free.mid{border-color:transparent;background:var(--mid)}
+.free.sel{border-color:#15130d;background:#f4c20d;color:#15130d;font-weight:700}
+.req{align-self:start;padding:20px;border:2px solid var(--rule);border-radius:10px;background:var(--cell)}
+.req h3{margin:0 0 6px;font:700 23px/1.2 "Barlow Condensed","Arial Narrow",sans-serif}
+.req p{margin:0 0 12px}
+.pick{margin:0 0 2px;font:700 27px/1.15 "Barlow Condensed","Arial Narrow",sans-serif}
+.calc{font-size:17px;font-weight:500}
+.calc b{font-weight:700}
+.more{font-size:15px;color:var(--soft)}
+textarea{display:block;width:100%;min-height:112px;margin:4px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:16px/1.45 Barlow,sans-serif;resize:vertical}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts .btn{flex:1 1 auto}
+.hint{margin:12px 0 0;font-size:15px;color:var(--soft)}
+
+/* fixed price bar, phone only */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:12px;min-height:var(--bar-h);padding:10px var(--g) calc(10px + env(safe-area-inset-bottom,0px));background:#15130d;color:#f3eee2;box-shadow:0 -6px 18px rgba(0,0,0,.2);transition:transform .25s ease}
+.bar.away{transform:translateY(110%)}
+.info{flex:1;min-width:0;line-height:1.2}
+.bmain{margin:0;overflow:hidden;font:700 25px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;word-spacing:-.08em;white-space:nowrap;text-overflow:ellipsis}
+.bmain small{font:500 16px Barlow,sans-serif;color:#cfc8b6}
+.bsub{display:flex;align-items:center;gap:7px;margin:3px 0 0;overflow:hidden;font-size:15px;color:#cfc8b6;white-space:nowrap;text-overflow:ellipsis}
+.bsub::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#f4c20d}
+.cta{flex:none;min-height:50px;padding:0 18px;border:0;border-radius:10px;background:#f4c20d;color:#15130d;font:700 20px/1 "Barlow Condensed","Arial Narrow",sans-serif;cursor:pointer}
+.bar .cta:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* lightbox */
+dialog{width:100vw;height:100%;max-width:100vw;max-height:100%;margin:0;padding:0;border:0;background:#0e0d0a;color:#fff}
+dialog[open]{display:grid;place-items:center}
+dialog::backdrop{background:rgba(14,13,10,.7)}
+#lbImg{display:block;max-width:calc(100vw - 24px);max-height:calc(100% - 128px);width:auto;height:auto;border-radius:6px;user-select:none}
+.x{display:grid;top:max(12px,env(safe-area-inset-top,0px));right:12px}
+dialog .nav{display:grid;top:auto;bottom:max(14px,env(safe-area-inset-bottom,0px));margin-top:0}
+dialog .prev{left:16px}
+dialog .next{right:16px}
+.lbc{position:absolute;left:50%;bottom:max(24px,calc(env(safe-area-inset-bottom,0px) + 10px));transform:translateX(-50%);font:600 16px/1.5 Barlow,sans-serif;font-variant-numeric:tabular-nums}
+
+@media(max-width:380px){.d{height:44px;font-size:16px}.wk,.days{gap:3px}.plate{padding:16px 14px 6px}.row{grid-template-columns:6.4em minmax(0,1fr);gap:10px}.big dd{font-size:40px}.cta{padding:0 14px}}
+@container (max-width:300px){.row{grid-template-columns:minmax(0,1fr);gap:3px;padding:11px 2px}}
+@media(min-width:900px){
+body{padding-bottom:0}
+.bar{display:none}
+.wrap{max-width:1120px;grid-template-columns:minmax(0,500px) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"pics head" "pics spec";column-gap:clamp(32px,4.5vw,64px);row-gap:24px;padding-block:48px 56px}
+.pics{grid-area:pics;margin-inline:0}
+.head{grid-area:head;padding-top:4px}
+.spec{grid-area:spec}
+.track{gap:0;padding-inline:0;scroll-padding-inline:0;border-radius:12px}
+.slide{flex-basis:100%}
+.open{aspect-ratio:3/4}
+.viewer .nav{display:grid}
+.dots{display:none}
+.thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px}
+.thumbs button{display:block;padding:0;aspect-ratio:3/4;border:2px solid transparent;border-radius:6px;overflow:hidden;background:#2a2822;cursor:pointer;opacity:.78}
+.thumbs button:hover{opacity:1}
+.thumbs button[aria-current=true]{border-color:var(--ink);opacity:1}
+.thumbs img{display:block;width:100%;height:100%;object-fit:cover}
+.offer{display:flex}
+.cal{padding-block:56px 64px}
+.cwrap{max-width:1120px}
+.months{grid-template-columns:repeat(2,minmax(0,1fr))}
+dialog .nav{top:50%;bottom:auto;margin-top:-22px}
+}
+@media(min-width:1000px){.cgrid{grid-template-columns:minmax(0,1fr) 320px;gap:40px}}
+@media(hover:hover){.free:hover{border-color:var(--ink)}.nav:hover,.x:hover{background:#fff}}
+@media(prefers-reduced-motion:reduce){.bar,.dots span{transition:none}}
+</style>
+<!-- Booked days, inclusive. To block days add e.g. {"from":"2026-12-20","to":"2026-12-23"} and set "updated". -->
+<script type="application/json" id="bookings">{"updated":"2026-12-10","booked":[]}</script>
+</head>
+<body>
+<main class="wrap">
+  <section class="pics" aria-label="Fotografije">
+    <div class="viewer">
+      <div class="track" id="track" aria-label="Fotografije uređaja, listajte lijevo i desno">
+        <figure class="slide"><button class="open" type="button" aria-label="Fotografija 1 od 6, otvori uvećano"><img src="img/1.webp" width="900" height="1200" alt="Grijaća centrala sprijeda, s upravljačkom pločom" fetchpriority="high"><span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></g></svg></span></button></figure>
+        <figure class="slide"><button class="open" type="button" aria-label="Fotografija 2 od 6, otvori uvećano"><img src="img/2.webp" width="900" height="1200" alt="Upravljačka ploča s digitalnim zaslonom i manometrom" loading="lazy"></button></figure>
+        <figure class="slide"><button class="open" type="button" aria-label="Fotografija 3 od 6, otvori uvećano"><img src="img/3.webp" width="900" height="1200" alt="Bočna strana s crijevima i kotačima" loading="lazy"></button></figure>
+        <figure class="slide"><button class="open" type="button" aria-label="Fotografija 4 od 6, otvori uvećano"><img src="img/4.webp" width="900" height="1200" alt="Stražnja strana na kolicima, s crijevima" loading="lazy"></button></figure>
+        <figure class="slide"><button class="open" type="button" aria-label="Fotografija 5 od 6, otvori uvećano"><img src="img/5.webp" width="900" height="1200" alt="Priključci polaza i povrata na vrhu uređaja" loading="lazy"></button></figure>
+        <figure class="slide"><button class="open" type="button" aria-label="Fotografija 6 od 6, otvori uvećano"><img src="img/6.webp" width="900" height="1200" alt="Natpisna pločica s podacima uređaja" loading="lazy"></button></figure>
+      </div>
+      <button class="nav prev" id="prev" type="button" aria-label="Prethodna fotografija"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="nav next" id="next" type="button" aria-label="Sljedeća fotografija"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="thumbs" id="thumbs">
+      <button type="button" aria-label="Fotografija 1" aria-current="true"><img src="img/t1.jpg" width="180" height="240" alt=""></button>
+      <button type="button" aria-label="Fotografija 2" aria-current="false"><img src="img/t2.jpg" width="180" height="240" alt=""></button>
+      <button type="button" aria-label="Fotografija 3" aria-current="false"><img src="img/t3.jpg" width="180" height="240" alt=""></button>
+      <button type="button" aria-label="Fotografija 4" aria-current="false"><img src="img/t4.jpg" width="180" height="240" alt=""></button>
+      <button type="button" aria-label="Fotografija 5" aria-current="false"><img src="img/t5.jpg" width="180" height="240" alt=""></button>
+      <button type="button" aria-label="Fotografija 6" aria-current="false"><img src="img/t6.jpg" width="180" height="240" alt=""></button>
+    </div>
+  </section>
+
+  <header class="head">
+    <h1>Najam mobilne električne grijaće centrale <span class="nw">20 kW</span></h1>
+    <p class="lead">Dnevni najam mobilne električne grijaće centrale snage <span class="nw">20 kW</span>. Idealno za sušenje glazure i privremeno grijanje objekata.</p>
+    <div class="offer">
+      <p class="price"><b>25&nbsp;€</b><span>/ dan</span></p>
+      <span class="pill" id="pill">Slobodna danas</span>
+      <a class="btn" href="#termini" data-cal>Odaberi termin</a>
+    </div>
+  </header>
+
+  <div class="spec">
+    <section class="plate" aria-labelledby="pt">
+      <h2 id="pt">Tehnički podaci</h2>
+      <dl>
+        <div class="row big"><dt>Snaga</dt><dd class="nw">20 kW</dd></div>
+        <div class="row"><dt>Priključak</dt><dd>Trofazni, <span class="nw">400 V</span>, <span class="nw">32 A</span></dd></div>
+        <div class="row"><dt>Oprema</dt><dd><ul><li>Ugrađena pumpa</li><li>Ekspanzijska posuda</li><li>Digitalna regulacija</li></ul></dd></div>
+        <div class="row"><dt>Stanje</dt><dd class="ok"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Potpuno ispravna i spremna za rad</span></dd></div>
+      </dl>
+    </section>
+  </div>
+</main>
+
+<section class="cal" id="termini" aria-labelledby="ct">
+  <div class="cwrap">
+    <h2 id="ct">Kad je slobodna</h2>
+    <ul class="legend">
+      <li><i aria-hidden="true"></i>Slobodno</li>
+      <li><i class="lb" aria-hidden="true"></i>Zauzeto</li>
+      <li><i class="ls" aria-hidden="true"></i>Vaš odabir</li>
+    </ul>
+    <p class="upd" id="updated"></p>
+    <div class="cgrid">
+      <div class="months" id="months"></div>
+      <aside class="req" id="req" aria-live="polite">
+        <div id="req-empty">
+          <h3>Odaberite termin</h3>
+          <p>Dodirnite prvi, zatim zadnji dan najma. Za jedan dan dodirnite samo taj dan.</p>
+          <p class="calc">Cijena: <b>25&nbsp;€</b> po danu</p>
+        </div>
+        <div id="req-full" hidden>
+          <h3>Vaš termin</h3>
+          <p class="pick" id="pick"></p>
+          <p class="calc" id="calc"></p>
+          <p class="more" id="more" hidden>Za dulji najam dodirnite i zadnji dan.</p>
+          <label for="msg">Upit za slanje</label>
+          <textarea id="msg" readonly></textarea>
+          <div class="acts">
+            <button class="btn" type="button" id="copy">Kopiraj upit</button>
+            <button class="btn ghost" type="button" id="clear">Poništi</button>
+          </div>
+        </div>
+        <p class="hint">Upit pošaljite porukom na oglasu.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div class="bar" id="bar" role="region" aria-label="Cijena i termin">
+  <div class="info" aria-live="polite">
+    <p class="bmain"><span id="barMain">25&nbsp;€</span> <small id="barPer">/ dan</small></p>
+    <p class="bsub" id="barSub">Slobodna danas</p>
+  </div>
+  <button class="cta" type="button" id="barCta">Odaberi termin</button>
+</div>
+
+<dialog id="lb" aria-label="Fotografija u punoj veličini">
+  <img id="lbImg" src="img/1.webp" alt="">
+  <button class="x" id="lbClose" type="button" aria-label="Zatvori"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <button class="nav prev" id="lbPrev" type="button" aria-label="Prethodna fotografija"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="nav next" id="lbNext" type="button" aria-label="Sljedeća fotografija"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <span class="lbc" id="lbCount">1 / 6</span>
+</dialog>
+
+<script>
+{
+  const PRICE = 25;
+  const eur = v => v + '\u00a0€';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const behavior = () => (reduce.matches ? 'auto' : 'smooth');
+
+  /* ---------- gallery ---------- */
+  const track = document.getElementById('track');
+  const slides = [...track.children];
+  const opens = slides.map(s => s.querySelector('.open'));
+  const imgs = slides.map(s => s.querySelector('img'));
+  const thumbs = [...document.querySelectorAll('#thumbs button')];
+  const dots = [...document.querySelectorAll('#dots span')];
+  const lb = document.getElementById('lb');
+  const lbImg = document.getElementById('lbImg');
+  const lbCount = document.getElementById('lbCount');
+  const n = slides.length;
+  let cur = 0;
+  let shown = 0;
+
+  const wrapIndex = i => (i % n + n) % n;
+  const offset = i => slides[i].offsetLeft - slides[0].offsetLeft;
+  const mark = i => {
+    cur = i;
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    thumbs.forEach((t, k) => t.setAttribute('aria-current', k === i ? 'true' : 'false'));
+  };
+  const go = (i, smooth = true) => {
+    i = wrapIndex(i);
+    track.scrollTo({ left: offset(i), behavior: smooth ? behavior() : 'auto' });
+    mark(i);
+  };
+  const nearest = () => {
+    if (track.scrollLeft >= track.scrollWidth - track.clientWidth - 2) return n - 1;
+    let best = 0;
+    let dist = Infinity;
+    for (let k = 0; k < n; k++) {
+      const d = Math.abs(offset(k) - track.scrollLeft);
+      if (d < dist) { dist = d; best = k; }
+    }
+    return best;
+  };
+
+  let frame = 0;
+  track.addEventListener('scroll', () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => { const i = nearest(); if (i !== cur) mark(i); });
+  }, { passive: true });
+
+  const trackObserver = new ResizeObserver(() => { track.scrollLeft = offset(cur); });
+  trackObserver.observe(track);
+
+  document.getElementById('prev').addEventListener('click', () => go(cur - 1));
+  document.getElementById('next').addEventListener('click', () => go(cur + 1));
+  thumbs.forEach((t, k) => t.addEventListener('click', () => go(k)));
+
+  const show = i => {
+    shown = wrapIndex(i);
+    lbImg.src = imgs[shown].getAttribute('src');
+    lbImg.alt = imgs[shown].alt;
+    lbCount.textContent = (shown + 1) + ' / ' + n;
+  };
+  const openLb = i => {
+    show(i);
+    if (typeof lb.showModal === 'function') lb.showModal(); else lb.setAttribute('open', '');
+  };
+  const closeLb = () => {
+    if (typeof lb.close === 'function') lb.close(); else { lb.removeAttribute('open'); go(shown, false); }
+  };
+  lb.addEventListener('close', () => go(shown, false));
+  opens.forEach((b, k) => b.addEventListener('click', () => openLb(k)));
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', () => show(shown - 1));
+  document.getElementById('lbNext').addEventListener('click', () => show(shown + 1));
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+
+  let startX = null;
+  lb.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 40) show(shown + (dx < 0 ? 1 : -1));
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Escape') return;
+    const step = e.key === 'ArrowRight' ? 1 : -1;
+    if (lb.hasAttribute('open')) {
+      if (e.key === 'Escape') { if (typeof lb.close !== 'function') closeLb(); return; }
+      e.preventDefault();
+      show(shown + step);
+    } else if (e.key !== 'Escape' && !(e.target.closest && e.target.closest('.cal, .bar, textarea'))) {
+      e.preventDefault();
+      go(cur + step);
+    }
+  });
+
+  /* ---------- availability calendar ---------- */
+  const MONTHS = ['siječanj', 'veljača', 'ožujak', 'travanj', 'svibanj', 'lipanj', 'srpanj', 'kolovoz', 'rujan', 'listopad', 'studeni', 'prosinac'];
+  const MONTHS_GEN = ['siječnja', 'veljače', 'ožujka', 'travnja', 'svibnja', 'lipnja', 'srpnja', 'kolovoza', 'rujna', 'listopada', 'studenoga', 'prosinca'];
+  const WEEK = ['Pon', 'Uto', 'Sri', 'Čet', 'Pet', 'Sub', 'Ned'];
+  const ARROW_L = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ARROW_R = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  const pad = v => String(v).padStart(2, '0');
+  const key = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const parse = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
+  const valid = d => d instanceof Date && !isNaN(d);
+  const short = d => d.getDate() + '. ' + (d.getMonth() + 1) + '.';
+  const full = d => short(d) + ' ' + d.getFullYear() + '.';
+  const daysWord = v => (v % 10 === 1 && v % 100 !== 11) ? 'dan' : 'dana';
+  const span = (a, b) => Math.round((b - a) / 864e5) + 1;
+  const sameMonth = (a, b) => a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear();
+  const rangeShort = (a, b) => key(a) === key(b) ? short(a) : sameMonth(a, b) ? a.getDate() + '.–' + short(b) : short(a) + ' – ' + short(b);
+
+  let data = { booked: [] };
+  try { data = JSON.parse(document.getElementById('bookings').textContent) || data; } catch (err) { /* keep empty */ }
+
+  const booked = new Set();
+  for (const r of Array.isArray(data.booked) ? data.booked : []) {
+    const a = parse(r.from), b = parse(r.to || r.from);
+    if (!valid(a) || !valid(b)) continue;
+    for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) booked.add(key(d));
+  }
+
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const isFree = d => d >= today && !booked.has(key(d));
+
+  let first = null;
+  for (let i = 0; i < 400 && !first; i++) {
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+    if (isFree(d)) first = d;
+  }
+  const status = !first ? 'Trenutno zauzeta' : key(first) === key(today) ? 'Slobodna danas' : 'Slobodna od ' + short(first);
+  document.getElementById('pill').textContent = status;
+
+  const upd = data.updated ? parse(data.updated) : null;
+  document.getElementById('updated').textContent = valid(upd) ? 'Kalendar ažuriran ' + full(upd) : '';
+
+  const monthsEl = document.getElementById('months');
+  const wide = matchMedia('(min-width: 900px)');
+  const minView = new Date(today.getFullYear(), today.getMonth(), 1);
+  const maxView = new Date(today.getFullYear(), today.getMonth() + 11, 1);
+  let view = new Date(minView);
+  let sel = { a: null, b: null };
+
+  const monthHTML = (m, withPrev, withNext) => {
+    const y = m.getFullYear(), mo = m.getMonth();
+    const lead = (new Date(y, mo, 1).getDay() + 6) % 7;
+    const total = new Date(y, mo + 1, 0).getDate();
+    const end = sel.b || sel.a;
+    let cells = '';
+    for (let i = 0; i < lead; i++) cells += '<span class="d" aria-hidden="true"></span>';
+    for (let dn = 1; dn <= total; dn++) {
+      const d = new Date(y, mo, dn);
+      const k = key(d);
+      const isToday = k === key(today) ? ' today' : '';
+      const label = dn + '. ' + MONTHS_GEN[mo];
+      if (d < today) {
+        cells += '<span class="d past">' + dn + '</span>';
+      } else if (booked.has(k)) {
+        cells += '<span class="d busy' + isToday + '">' + dn + '<span class="sr"> ' + label + ', zauzeto</span></span>';
+      } else {
+        const edge = sel.a && (k === key(sel.a) || k === key(end));
+        const mid = sel.a && !edge && d > sel.a && d < end;
+        const cls = edge ? ' sel' : mid ? ' mid' : '';
+        cells += '<button type="button" class="d free' + cls + isToday + '" data-k="' + k + '" aria-pressed="' + Boolean(edge || mid) + '" aria-label="' + label + ', slobodno">' + dn + '</button>';
+      }
+    }
+    const name = MONTHS[mo].charAt(0).toUpperCase() + MONTHS[mo].slice(1);
+    const prevBtn = withPrev ? '<button type="button" class="mbtn" data-nav="-1" aria-label="Prethodni mjesec"' + (view <= minView ? ' disabled' : '') + '>' + ARROW_L + '</button>' : '<span></span>';
+    const nextBtn = withNext ? '<button type="button" class="mbtn" data-nav="1" aria-label="Sljedeći mjesec"' + (view >= maxView ? ' disabled' : '') + '>' + ARROW_R + '</button>' : '<span></span>';
+    return '<div class="month"><div class="mhead">' + prevBtn + '<h3>' + name + ' ' + y + '</h3>' + nextBtn + '</div>' +
+      '<div class="wk" aria-hidden="true">' + WEEK.map(w => '<span>' + w + '</span>').join('') + '</div>' +
+      '<div class="days">' + cells + '</div></div>';
+  };
+
+  const render = () => {
+    const visible = wide.matches ? 2 : 1;
+    let html = '';
+    for (let i = 0; i < visible; i++) {
+      html += monthHTML(new Date(view.getFullYear(), view.getMonth() + i, 1), i === 0, i === visible - 1);
+    }
+    monthsEl.innerHTML = html;
+  };
+
+  const reqEl = document.getElementById('req');
+  const reqEmpty = document.getElementById('req-empty');
+  const reqFull = document.getElementById('req-full');
+  const pick = document.getElementById('pick');
+  const calc = document.getElementById('calc');
+  const more = document.getElementById('more');
+  const msg = document.getElementById('msg');
+  const copyBtn = document.getElementById('copy');
+  const bar = document.getElementById('bar');
+  const barMain = document.getElementById('barMain');
+  const barPer = document.getElementById('barPer');
+  const barSub = document.getElementById('barSub');
+  const barCta = document.getElementById('barCta');
+  let flashTimer = 0;
+
+  const labels = () => {
+    copyBtn.textContent = 'Kopiraj upit';
+    barCta.textContent = sel.a ? 'Kopiraj upit' : 'Odaberi termin';
+  };
+
+  const summary = () => {
+    clearTimeout(flashTimer);
+    labels();
+    if (!sel.a) {
+      reqEmpty.hidden = false;
+      reqFull.hidden = true;
+      barMain.textContent = eur(PRICE);
+      barPer.hidden = false;
+      barSub.textContent = status;
+      return;
+    }
+    const end = sel.b || sel.a;
+    const len = span(sel.a, end);
+    const total = len * PRICE;
+    reqEmpty.hidden = true;
+    reqFull.hidden = false;
+    more.hidden = Boolean(sel.b);
+    pick.textContent = len === 1 ? full(sel.a) : short(sel.a) + ' – ' + full(end);
+    calc.innerHTML = '';
+    calc.append(len + ' ' + daysWord(len) + ' × ' + eur(PRICE) + ' = ');
+    const b = document.createElement('b');
+    b.textContent = eur(total);
+    calc.append(b);
+    msg.value = len === 1
+      ? 'Pozdrav, zanima me dnevni najam grijaće centrale 20 kW za ' + full(sel.a) + ' Je li slobodna?'
+      : 'Pozdrav, zanima me najam grijaće centrale 20 kW od ' + full(sel.a) + ' do ' + full(end) + ' (' + len + ' ' + daysWord(len) + '). Je li slobodna?';
+    barMain.textContent = rangeShort(sel.a, end);
+    barPer.hidden = true;
+    barSub.textContent = len + ' ' + daysWord(len) + ', ukupno ' + eur(total);
+  };
+
+  const rangeFree = (a, b) => {
+    for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) if (!isFree(d)) return false;
+    return true;
+  };
+
+  monthsEl.addEventListener('click', e => {
+    const nav = e.target.closest('[data-nav]');
+    if (nav) {
+      if (nav.disabled) return;
+      const step = Number(nav.dataset.nav);
+      view = new Date(view.getFullYear(), view.getMonth() + step, 1);
+      if (view < minView) view = new Date(minView);
+      if (view > maxView) view = new Date(maxView);
+      render();
+      const again = monthsEl.querySelector('[data-nav="' + step + '"]');
+      if (again && !again.disabled) again.focus();
+      return;
+    }
+    const btn = e.target.closest('button[data-k]');
+    if (!btn) return;
+    const k = btn.dataset.k;
+    const d = parse(k);
+    if (!sel.a || sel.b || d < sel.a || !rangeFree(sel.a, d)) sel = { a: d, b: null };
+    else sel.b = d;
+    render();
+    summary();
+    const again = monthsEl.querySelector('[data-k="' + k + '"]');
+    if (again) again.focus({ preventScroll: true });
+  });
+
+  document.getElementById('clear').addEventListener('click', () => { sel = { a: null, b: null }; render(); summary(); });
+
+  const flash = text => {
+    copyBtn.textContent = text;
+    barCta.textContent = text;
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(labels, 2200);
+  };
+  const copy = () => {
+    const done = () => flash('Kopirano');
+    const manual = () => {
+      reqEl.scrollIntoView({ behavior: behavior(), block: 'center' });
+      msg.focus({ preventScroll: true });
+      msg.select();
+      flash('Označite tekst');
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg.value).then(done, manual);
+      else manual();
+    } catch (err) { manual(); }
+  };
+  copyBtn.addEventListener('click', copy);
+
+  const toCalendar = () => document.getElementById('termini').scrollIntoView({ behavior: behavior(), block: 'start' });
+  barCta.addEventListener('click', () => { if (sel.a) copy(); else toCalendar(); });
+  document.querySelectorAll('[data-cal]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); toCalendar(); }));
+
+  const reqObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) bar.classList.toggle('away', entry.isIntersecting);
+  }, { threshold: 0.3 });
+  reqObserver.observe(reqEl);
+
+  wide.addEventListener('change', render);
+  render();
+  summary();
+}
+</script>
+</body>
+</html>
